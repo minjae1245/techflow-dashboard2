@@ -1,0 +1,40 @@
+═══════════════════════════════════════════════════════════════
+   테크플로우(주) 사내 운영 대시보드 — GitHub 링크
+═══════════════════════════════════════════════════════════════
+
+🔗 GitHub 저장소:
+    (여기에 본인의 저장소 URL을 적어 주세요)
+    예시: https://github.com/사용자이름/techflow-dashboard
+
+🌐 GitHub Pages (라이브 데모):
+    (Settings → Pages 활성화 후 표시되는 URL을 적어 주세요)
+    예시: https://사용자이름.github.io/techflow-dashboard/
+
+
+─── 푸시 절차 (자세한 내용은 GITHUB_PUSH_GUIDE.md 참고) ───
+
+  1. GitHub에서 새 저장소 생성 (techflow-dashboard)
+  2. 압축 해제한 폴더에서 터미널 실행
+  3. 다음 명령어를 순서대로 실행:
+
+       git init
+       git branch -M main
+       git add .
+       git commit -m "feat: 테크플로우 사내 운영 대시보드 초기 커밋"
+       git remote add origin <본인 저장소 URL>
+       git push -u origin main
+
+  4. (선택) Settings → Pages → main 브랜치 / root 로 GitHub Pages 활성화
+  5. 위의 빈 칸 두 줄에 실제 URL을 적어 두기
+
+
+─── 페이지 구성 ───
+
+   1. 대시보드          index.html
+   2. 영업 · 매출       sales.html
+   3. 프로젝트          projects.html
+   4. 팀                team.html
+   5. 태스크 · 캘린더   tasks.html
+   6. 지역 현황 (NEW)   regions.html  ← 대한민국 지도
+
+═══════════════════════════════════════════════════════════════

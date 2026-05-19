@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>테크플로우(주) · 프로젝트</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="projects">
+  <div class="app">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" data-co-name>테크플로우(주)</div>
+        <div class="brand-sub">TECHFLOW · OPS HQ</div>
+      </div>
+
+      <div>
+        <div class="nav-label">메뉴</div>
+        <nav class="nav">
+          <a href="index.html">대시보드</a>
+          <a href="sales.html">영업 · 매출</a>
+          <a href="projects.html" class="active">프로젝트</a>
+          <a href="team.html">팀</a>
+          <a href="tasks.html">태스크 · 캘린더</a>
+          <a href="regions.html">지역 현황 <span class="badge">NEW</span></a>
+        </nav>
+      </div>
+
+      <div>
+        <div class="nav-label">바로가기</div>
+        <nav class="nav">
+          <a href="#" data-action="add-project">새 프로젝트</a>
+          <a href="#" data-action="reset-data">데모 데이터 초기화</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-foot">
+        <div class="user">
+          <div class="avatar" data-user-initials>박</div>
+          <div class="user-info">
+            <div class="name" data-user-name>박지원</div>
+            <div class="role" data-user-role>운영팀 리드</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <div class="topbar">
+        <div>
+          <div class="crumb">대시보드 · 프로젝트</div>
+          <h1 class="page-title">프로젝트 포트폴리오 <span class="accent">/ FY2026 Q2</span></h1>
+          <div class="page-desc">진행 중인 프로젝트의 상태, 진행률, 리스크를 관리합니다. ＋／－ 버튼으로 진행률을 즉시 조정할 수 있습니다.</div>
+        </div>
+        <div class="topbar-right">
+          <div class="live-tag"><span class="dot-live"></span>실시간 연동</div>
+          <button class="btn btn-ghost" data-action="reset-data">초기화</button>
+          <button class="btn" data-action="add-project">+ 프로젝트</button>
+        </div>
+      </div>
+
+      <div class="info-banner">
+        <strong>📌 사용 팁</strong>
+        <span>각 행의 <strong>＋／－</strong> 버튼으로 진행률을 10%씩 조정하세요. 95% 이상이 되면 자동으로 <em>납품</em> 상태로 전환됩니다.</span>
+      </div>
+
+      <!-- 포트폴리오 + 캘린더 -->
+      <div class="row r-1-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">포트폴리오 상태 분포</div>
+              <div class="card-meta">전체 프로젝트 상태별 비중</div>
+            </div>
+          </div>
+          <div class="chart-wrap" id="chart-portfolio"></div>
+          <div class="legend">
+            <span class="l-green">정상</span>
+            <span class="l-amber">위험</span>
+            <span class="l-red">지연</span>
+            <span>납품 중</span>
+            <span class="l-accent">기획</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">프로젝트 일정 (2026년 5월)</div>
+              <div class="card-meta">주요 마일스톤과 검수 일정</div>
+            </div>
+          </div>
+          <div id="calendar" class="cal"></div>
+        </div>
+      </div>
+
+      <!-- 프로젝트 테이블 -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">진행 중 프로젝트</div>
+            <div class="card-meta">＋／－ 버튼으로 진행률 조정, × 버튼으로 삭제</div>
+          </div>
+          <button class="btn btn-sm" data-action="add-project">+ 프로젝트</button>
+        </div>
+        <table class="table" id="proj-table">
+          <thead>
+            <tr>
+              <th>코드</th><th>프로젝트</th><th>PM</th><th>진행률</th>
+              <th>상태</th><th>납기</th><th>리스크</th><th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/korea-map.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

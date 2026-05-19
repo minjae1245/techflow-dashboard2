@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>테크플로우(주) · 영업 · 매출</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="sales">
+  <div class="app">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" data-co-name>테크플로우(주)</div>
+        <div class="brand-sub">TECHFLOW · OPS HQ</div>
+      </div>
+
+      <div>
+        <div class="nav-label">메뉴</div>
+        <nav class="nav">
+          <a href="index.html">대시보드</a>
+          <a href="sales.html" class="active">영업 · 매출</a>
+          <a href="projects.html">프로젝트</a>
+          <a href="team.html">팀</a>
+          <a href="tasks.html">태스크 · 캘린더</a>
+          <a href="regions.html">지역 현황 <span class="badge">NEW</span></a>
+        </nav>
+      </div>
+
+      <div>
+        <div class="nav-label">바로가기</div>
+        <nav class="nav">
+          <a href="#" data-action="add-deal">새 영업기회</a>
+          <a href="#" data-action="reset-data">데모 데이터 초기화</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-foot">
+        <div class="user">
+          <div class="avatar" data-user-initials>박</div>
+          <div class="user-info">
+            <div class="name" data-user-name>박지원</div>
+            <div class="role" data-user-role>운영팀 리드</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <div class="topbar">
+        <div>
+          <div class="crumb">대시보드 · 영업</div>
+          <h1 class="page-title">영업 · 매출 <span class="accent">/ FY2026 Q2</span></h1>
+          <div class="page-desc">파이프라인 단계, 사이클 타임, 담당자별 실적을 추적합니다. 새 영업기회를 등록하거나 단계를 변경하면 즉시 반영됩니다.</div>
+        </div>
+        <div class="topbar-right">
+          <div class="live-tag"><span class="dot-live"></span>실시간 연동</div>
+          <button class="btn btn-ghost" data-action="reset-data">초기화</button>
+          <button class="btn" data-action="add-deal">+ 영업기회</button>
+        </div>
+      </div>
+
+      <div class="info-banner">
+        <strong>📌 안내</strong>
+        <span>딜을 등록하면 <strong>파이프라인 카운트</strong>와 <strong>활동 피드</strong>가 자동으로 갱신됩니다.</span>
+      </div>
+
+      <!-- 매출 추이 + 매출 구성 -->
+      <div class="row r-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">매출 추이</div>
+              <div class="card-meta">FY2026 월별 실적과 목표 비교</div>
+            </div>
+            <div class="tabs">
+              <div class="tab is-active">월간</div>
+              <div class="tab">분기</div>
+            </div>
+          </div>
+          <div class="chart-wrap" id="chart-revenue"></div>
+          <div class="legend">
+            <span>실적</span>
+            <span class="l-accent">목표</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">매출 구성</div>
+              <div class="card-meta">세그먼트별 비중 (%)</div>
+            </div>
+          </div>
+          <div class="chart-wrap" id="chart-segments"></div>
+        </div>
+      </div>
+
+      <!-- 파이프라인 + 사이클 -->
+      <div class="row r-1-1">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">파이프라인 단계 분포</div>
+              <div class="card-meta">단계별 영업기회 건수</div>
+            </div>
+            <button class="btn btn-sm" data-action="add-deal">+ 신규</button>
+          </div>
+          <div id="funnel" class="funnel"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">사이클 타임</div>
+              <div class="card-meta">단계 전환 평균 소요 일수</div>
+            </div>
+          </div>
+          <div class="chart-wrap short" id="chart-cycle"></div>
+        </div>
+      </div>
+
+      <!-- 담당자별 실적 -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">담당자별 실적 (FY26 누적)</div>
+            <div class="card-meta">쿼터 달성률과 파이프라인 커버리지</div>
+          </div>
+        </div>
+        <div class="chart-wrap" id="chart-performance"></div>
+      </div>
+
+      <!-- 딜 테이블 -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">진행 중 영업기회 (전체)</div>
+            <div class="card-meta">행 우측 아이콘으로 단계 변경 또는 삭제</div>
+          </div>
+          <button class="btn btn-sm" data-action="add-deal">+ 영업기회</button>
+        </div>
+        <table class="table" id="deals">
+          <thead>
+            <tr>
+              <th>코드</th><th>고객사</th><th>담당자</th><th>금액</th><th>단계</th>
+              <th>성공 확률</th><th>예상 마감</th><th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/korea-map.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

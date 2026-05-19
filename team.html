@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>테크플로우(주) · 팀</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="team">
+  <div class="app">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" data-co-name>테크플로우(주)</div>
+        <div class="brand-sub">TECHFLOW · OPS HQ</div>
+      </div>
+
+      <div>
+        <div class="nav-label">메뉴</div>
+        <nav class="nav">
+          <a href="index.html">대시보드</a>
+          <a href="sales.html">영업 · 매출</a>
+          <a href="projects.html">프로젝트</a>
+          <a href="team.html" class="active">팀</a>
+          <a href="tasks.html">태스크 · 캘린더</a>
+          <a href="regions.html">지역 현황 <span class="badge">NEW</span></a>
+        </nav>
+      </div>
+
+      <div>
+        <div class="nav-label">바로가기</div>
+        <nav class="nav">
+          <a href="#" data-action="reset-data">데모 데이터 초기화</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-foot">
+        <div class="user">
+          <div class="avatar" data-user-initials>박</div>
+          <div class="user-info">
+            <div class="name" data-user-name>박지원</div>
+            <div class="role" data-user-role>운영팀 리드</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <div class="topbar">
+        <div>
+          <div class="crumb">대시보드 · 팀</div>
+          <h1 class="page-title">팀 운영 현황 <span class="accent">/ 솔루션사업본부</span></h1>
+          <div class="page-desc">팀원별 업무 부하와 실적을 추적합니다. 각 카드 하단의 슬라이더로 부하를 즉시 조정할 수 있습니다.</div>
+        </div>
+        <div class="topbar-right">
+          <div class="live-tag"><span class="dot-live"></span>실시간 연동</div>
+          <button class="btn btn-ghost" data-action="reset-data">초기화</button>
+        </div>
+      </div>
+
+      <div class="info-banner">
+        <strong>📌 사용 팁</strong>
+        <span>각 카드의 <strong>슬라이더</strong>를 움직이면 업무 부하가 실시간으로 조정되고 모든 페이지에 자동 반영됩니다.</span>
+      </div>
+
+      <!-- 멤버 카드 -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">팀원 현황</div>
+            <div class="card-meta">6명 · 실시간 부하 모니터링</div>
+          </div>
+        </div>
+        <div id="team-grid" class="team-grid"></div>
+      </div>
+
+      <!-- 담당자별 실적 -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">담당자별 실적 (FY26 누적)</div>
+            <div class="card-meta">쿼터 달성률과 파이프라인 커버리지</div>
+          </div>
+        </div>
+        <div class="chart-wrap" id="chart-performance"></div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/korea-map.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
